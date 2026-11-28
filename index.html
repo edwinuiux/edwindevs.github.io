@@ -1,0 +1,1787 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Edwin Devs | Soluciones Webs — WordPress, WPO, SEO &amp; CRO</title>
+  <meta name="description" content="Edwin Castellano (Edwin Devs | Soluciones Webs). Desarrollador Web WordPress Senior, Elementor Pro, WPO, SEO Técnico y CRO trabajando en remoto desde Venezuela para LATAM, España y EE. UU." />
+
+  <!-- Google Fonts: Space Grotesk (Editorial / Títulos) & Inter (Lectura) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Configuración de Tailwind vinculada estrictamente a la paleta -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Space Grotesk', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              1: '#E3F6F5', // Fondo principal suave
+              2: '#A7E0DB', // Bordes y acentos claros
+              3: '#5FB0C9', // Acento medio / interactivo
+              4: '#3E6D9C', // Botones primarios / hover
+              5: '#2A2F63', // Tipografía principal / bloques oscuros
+            }
+          },
+          boxShadow: {
+            'editorial': '0 14px 36px -14px rgba(42, 47, 99, 0.12)',
+            'editorial-hover': '0 22px 46px -14px rgba(42, 47, 99, 0.18)',
+            'dark-block': '0 26px 56px -18px rgba(42, 47, 99, 0.35)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Variables de paleta :root y estilos editoriales auxiliares -->
+  <style>
+    :root {
+      --color-1: #E3F6F5;
+      --color-2: #A7E0DB;
+      --color-3: #5FB0C9;
+      --color-4: #3E6D9C;
+      --color-5: #2A2F63;
+      --color-white: #FFFFFF;
+      --color-alert: #E11D48;
+    }
+
+    body {
+      background-color: var(--color-1);
+      color: var(--color-5);
+      overflow-x: hidden;
+    }
+
+    /* Retícula editorial muy sutil en el fondo claro */
+    .bg-editorial-grid {
+      background-size: 48px 48px;
+      background-image:
+        linear-gradient(to right, rgba(62, 109, 156, 0.065) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(62, 109, 156, 0.065) 1px, transparent 1px);
+    }
+
+    /* Halo ambiental superior usando --color-2 y --color-3 */
+    .hero-ambient {
+      background:
+        radial-gradient(60% 45% at 50% 0%, rgba(167, 224, 219, 0.55) 0%, rgba(227, 246, 245, 0) 75%),
+        radial-gradient(35% 30% at 88% 12%, rgba(95, 176, 201, 0.22) 0%, rgba(227, 246, 245, 0) 70%);
+    }
+
+    /* Tarjeta blanca limpia con borde --color-2 */
+    .studio-card {
+      background-color: var(--color-white);
+      border: 1.5px solid var(--color-2);
+      box-shadow: 0 14px 36px -14px rgba(42, 47, 99, 0.10);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease, box-shadow 0.3s ease;
+    }
+
+    .studio-card:hover {
+      border-color: var(--color-3);
+      box-shadow: 0 22px 46px -14px rgba(42, 47, 99, 0.18);
+    }
+
+    /* Bloque de alto contraste en --color-5 */
+    .contrast-block {
+      background-color: var(--color-5);
+      color: var(--color-1);
+      background-image:
+        radial-gradient(45% 55% at 90% 10%, rgba(95, 176, 201, 0.20) 0%, rgba(42, 47, 99, 0) 70%),
+        radial-gradient(35% 45% at 10% 90%, rgba(167, 224, 219, 0.14) 0%, rgba(42, 47, 99, 0) 70%);
+    }
+
+    /* Botón primario con degradado sutil entre --color-4 y --color-3 */
+    .btn-primary {
+      background: linear-gradient(135deg, var(--color-4) 0%, var(--color-5) 100%);
+      color: var(--color-white);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.08);
+      transform: translateY(-2px);
+      box-shadow: 0 14px 28px -8px rgba(42, 47, 99, 0.38);
+    }
+
+    /* Animaciones suaves de entrada al hacer scroll */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Transición fluida del medidor circular SVG */
+    .gauge-progress {
+      transition: stroke-dashoffset 0.85s cubic-bezier(0.22, 1, 0.36, 1), stroke 0.4s ease;
+    }
+
+    /* Scrollbar acorde a la paleta */
+    ::-webkit-scrollbar {
+      width: 9px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--color-1);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--color-3);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--color-4);
+    }
+  </style>
+</head>
+<body class="font-sans antialiased bg-brand-1 text-brand-5 bg-editorial-grid selection:bg-brand-3/30 selection:text-brand-5 relative">
+
+  <!-- Halo superior fijo -->
+  <div class="pointer-events-none fixed inset-0 hero-ambient z-0"></div>
+
+  <!-- =========================================================
+       1. HEADER STICKY (NAVEGACIÓN + TOGGLE ES/EN + CTA)
+       ========================================================= -->
+  <header id="navbar" class="fixed top-0 inset-x-0 z-50 bg-brand-1/90 backdrop-blur-lg border-b border-brand-2/80 transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+
+        <!-- Logo Editorial -->
+        <a href="#inicio" class="font-display text-xl sm:text-2xl font-bold tracking-tight text-brand-5 flex items-center gap-1 group">
+          <span>Edwin Devs</span>
+          <span class="w-2 h-2 rounded-full bg-brand-3 group-hover:scale-125 transition-transform duration-200 inline-block mt-1"></span>
+        </a>
+
+        <!-- Navegación Desktop -->
+        <nav class="hidden lg:flex items-center gap-7 text-sm font-semibold text-brand-5/85" aria-label="Navegación principal">
+          <a href="#servicios" data-i18n="nav.services" class="hover:text-brand-4 transition-colors">Servicios</a>
+          <a href="#wpo" data-i18n="nav.wpo" class="hover:text-brand-4 transition-colors">WPO</a>
+          <a href="#portafolio" data-i18n="nav.portfolio" class="hover:text-brand-4 transition-colors">Portafolio</a>
+          <a href="#resenas" data-i18n="nav.reviews" class="hover:text-brand-4 transition-colors">Reseñas</a>
+          <a href="#agencias" data-i18n="nav.agencies" class="hover:text-brand-4 transition-colors">Agencias</a>
+          <a href="#contacto" data-i18n="nav.contact" class="hover:text-brand-4 transition-colors">Contacto</a>
+        </nav>
+
+        <!-- Acciones Desktop: Selector ES/EN + CTA Contacto -->
+        <div class="hidden lg:flex items-center gap-3.5">
+          <button
+            id="lang-toggle-desktop"
+            type="button"
+            aria-label="Cambiar idioma / Switch language"
+            class="flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white border border-brand-2 text-xs font-bold text-brand-5 hover:border-brand-4 transition-all cursor-pointer shadow-sm"
+          >
+            <span id="lang-es-desk" class="text-brand-4">ES</span>
+            <span class="text-brand-2">/</span>
+            <span id="lang-en-desk" class="text-brand-5/45">EN</span>
+          </button>
+
+          <a
+            href="#contacto"
+            class="btn-primary inline-flex items-center gap-2 px-5 py-2.5 rounded-full font-semibold text-sm shadow-sm"
+          >
+            <span data-i18n="nav.cta">Cotizar Proyecto</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+            </svg>
+          </a>
+        </div>
+
+        <!-- Controles Mobile -->
+        <div class="flex lg:hidden items-center gap-2.5">
+          <button
+            id="lang-toggle-mobile"
+            type="button"
+            aria-label="Cambiar idioma / Switch language"
+            class="flex items-center gap-1 px-3 py-2 rounded-full bg-white border border-brand-2 text-xs font-bold text-brand-5 cursor-pointer"
+          >
+            <span id="lang-es-mob" class="text-brand-4">ES</span>
+            <span class="text-brand-2">/</span>
+            <span id="lang-en-mob" class="text-brand-5/45">EN</span>
+          </button>
+
+          <button
+            id="mobile-menu-btn"
+            type="button"
+            aria-label="Abrir menú de navegación"
+            aria-expanded="false"
+            class="p-2.5 rounded-xl bg-white border border-brand-2 text-brand-5 hover:border-brand-4 transition-colors cursor-pointer"
+          >
+            <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+            <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Menú Móvil Desplegable -->
+    <div id="mobile-menu" class="hidden lg:hidden border-t border-brand-2 bg-white/95 backdrop-blur-xl shadow-lg">
+      <div class="px-6 py-6 flex flex-col gap-3">
+        <a href="#servicios" data-i18n="nav.services" class="mobile-nav-link text-base font-semibold text-brand-5 hover:text-brand-4 py-1.5">Servicios</a>
+        <a href="#wpo" data-i18n="nav.wpo" class="mobile-nav-link text-base font-semibold text-brand-5 hover:text-brand-4 py-1.5">WPO</a>
+        <a href="#portafolio" data-i18n="nav.portfolio" class="mobile-nav-link text-base font-semibold text-brand-5 hover:text-brand-4 py-1.5">Portafolio</a>
+        <a href="#resenas" data-i18n="nav.reviews" class="mobile-nav-link text-base font-semibold text-brand-5 hover:text-brand-4 py-1.5">Reseñas</a>
+        <a href="#agencias" data-i18n="nav.agencies" class="mobile-nav-link text-base font-semibold text-brand-5 hover:text-brand-4 py-1.5">Agencias</a>
+        <a href="#contacto" data-i18n="nav.contact" class="mobile-nav-link text-base font-semibold text-brand-5 hover:text-brand-4 py-1.5">Contacto</a>
+        <a
+          href="https://wa.me/message/LDGUUSUVY2WPF1"
+          target="_blank"
+          rel="noopener noreferrer"
+          data-i18n="hero.btnPrimary"
+          class="btn-primary mt-3 text-center px-5 py-3.5 rounded-xl font-bold text-base"
+        >
+          Hablemos por WhatsApp
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="relative z-10">
+
+    <!-- =========================================================
+         2. HERO MODERNO + BADGE + CTAs + BARRA DE MÉTRICAS
+         ========================================================= -->
+    <section id="inicio" class="pt-32 pb-20 sm:pt-40 sm:pb-24 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-5xl mx-auto text-center">
+
+        <!-- Badge de disponibilidad -->
+        <div class="reveal inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-white border border-brand-2 text-brand-5 text-xs sm:text-sm font-semibold shadow-sm mb-7">
+          <span class="relative flex h-2.5 w-2.5">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-3 opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-brand-4"></span>
+          </span>
+          <span data-i18n="hero.badge">Disponible para proyectos y agencias • Remoto</span>
+        </div>
+
+        <!-- Titular Editorial -->
+        <h1 class="reveal font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-brand-5 leading-[1.08] mb-6">
+          <span data-i18n="hero.titleStart">Webs en WordPress diseñadas para</span>
+          <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-4 to-brand-3" data-i18n="hero.titleHighlight">cargar rápido y convertir.</span>
+        </h1>
+
+        <!-- Propuesta de valor -->
+        <p data-i18n="hero.subtitle" class="reveal max-w-2xl mx-auto text-base sm:text-lg lg:text-xl text-brand-5/80 leading-relaxed mb-9">
+          Soy Edwin Castellano (Edwin Devs | Soluciones Webs). Desarrollador Senior en WordPress y Elementor Pro, especialista en WPO, SEO Técnico y CRO, trabajando en remoto desde Venezuela para empresas y agencias en LATAM, España y EE. UU.
+        </p>
+
+        <!-- Botones Principales -->
+        <div class="reveal flex flex-col sm:flex-row items-center justify-center gap-4 mb-9">
+          <a
+            href="https://wa.me/message/LDGUUSUVY2WPF1"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-primary w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-full font-bold text-base shadow-editorial"
+          >
+            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12.031 2C6.504 2 2.008 6.495 2.008 12.022c0 1.766.462 3.49 1.339 5.012L2 22l5.107-1.339a9.97 9.97 0 004.924 1.298h.004c5.526 0 10.022-4.496 10.022-10.022A9.963 9.963 0 0019.124 4.93 9.96 9.96 0 0012.031 2zm5.858 14.228c-.248.698-1.437 1.333-1.995 1.417-.515.077-1.182.109-1.908-.122-.442-.14-1.01-.328-1.737-.642-3.058-1.32-5.055-4.402-5.208-4.606-.152-.204-1.242-1.653-1.242-3.153 0-1.5.787-2.238 1.066-2.543.279-.305.609-.381.812-.381.203 0 .406.002.584.011.188.009.439-.071.687.525.254.61.863 2.108.939 2.261.076.152.127.33.025.533-.101.203-.152.33-.305.508-.152.178-.32.397-.457.533-.152.152-.31.318-.133.623.178.305.789 1.302 1.695 2.109 1.164 1.038 2.146 1.36 2.451 1.512.305.152.482.127.66-.076.178-.203.762-.889.965-1.194.203-.305.406-.254.686-.152.279.101 1.778.838 2.083.99.305.152.508.229.584.356.076.127.076.736-.172 1.434z"/>
+            </svg>
+            <span data-i18n="hero.btnPrimary">Hablemos por WhatsApp</span>
+          </a>
+
+          <a
+            href="#portafolio"
+            class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full bg-white hover:bg-brand-2/35 border-2 border-brand-2 hover:border-brand-3 text-brand-5 font-bold text-base transition-all hover:-translate-y-0.5 shadow-sm"
+          >
+            <span data-i18n="hero.btnSecondary">Ver Portafolio</span>
+            <svg class="w-4 h-4 text-brand-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </a>
+        </div>
+
+        <!-- Pill de Google 5.0 + Accesos rápidos sociales -->
+        <div class="reveal flex flex-col sm:flex-row items-center justify-center gap-4 mb-16">
+          <a
+            href="#resenas"
+            class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-white border border-brand-2 hover:border-brand-3 transition-all text-xs sm:text-sm text-brand-5 shadow-sm group"
+          >
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/>
+              <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"/>
+              <path fill="#FBBC05" d="M5.27 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.98-3.09z"/>
+              <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/>
+            </svg>
+            <span class="font-bold text-amber-500">5.0 ★</span>
+            <span data-i18n="hero.googlePill" class="font-medium text-brand-5/85 group-hover:text-brand-4 transition-colors">en Google • 8 reseñas verificadas</span>
+          </a>
+
+          <div class="flex items-center gap-2.5">
+            <a
+              href="https://www.linkedin.com/in/edwin-castellano/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="LinkedIn de Edwin Castellano"
+              class="w-10 h-10 rounded-full bg-white border border-brand-2 hover:border-brand-4 hover:bg-brand-5 hover:text-brand-1 text-brand-5 flex items-center justify-center transition-all hover:-translate-y-0.5 shadow-sm"
+            >
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+            </a>
+            <a
+              href="https://www.instagram.com/edwindevs/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Instagram de Edwin Devs"
+              class="w-10 h-10 rounded-full bg-white border border-brand-2 hover:border-brand-4 hover:bg-brand-5 hover:text-brand-1 text-brand-5 flex items-center justify-center transition-all hover:-translate-y-0.5 shadow-sm"
+            >
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/></svg>
+            </a>
+            <a
+              href="https://wa.me/message/LDGUUSUVY2WPF1"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="WhatsApp de Edwin Devs"
+              class="w-10 h-10 rounded-full bg-white border border-brand-2 hover:border-brand-4 hover:bg-brand-5 hover:text-brand-1 text-brand-5 flex items-center justify-center transition-all hover:-translate-y-0.5 shadow-sm"
+            >
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12.031 2C6.504 2 2.008 6.495 2.008 12.022c0 1.766.462 3.49 1.339 5.012L2 22l5.107-1.339a9.97 9.97 0 004.924 1.298h.004c5.526 0 10.022-4.496 10.022-10.022A9.963 9.963 0 0019.124 4.93 9.96 9.96 0 0012.031 2zm5.858 14.228c-.248.698-1.437 1.333-1.995 1.417-.515.077-1.182.109-1.908-.122-.442-.14-1.01-.328-1.737-.642-3.058-1.32-5.055-4.402-5.208-4.606-.152-.204-1.242-1.653-1.242-3.153 0-1.5.787-2.238 1.066-2.543.279-.305.609-.381.812-.381.203 0 .406.002.584.011.188.009.439-.071.687.525.254.61.863 2.108.939 2.261.076.152.127.33.025.533-.101.203-.152.33-.305.508-.152.178-.32.397-.457.533-.152.152-.31.318-.133.623.178.305.789 1.302 1.695 2.109 1.164 1.038 2.146 1.36 2.451 1.512.305.152.482.127.66-.076.178-.203.762-.889.965-1.194.203-.305.406-.254.686-.152.279.101 1.778.838 2.083.99.305.152.508.229.584.356.076.127.076.736-.172 1.434z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Barra de Métricas Clave -->
+        <div class="reveal grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+          <div class="studio-card rounded-2xl p-6 text-left">
+            <div class="font-display text-3xl sm:text-4xl font-bold text-brand-5 mb-1">+6</div>
+            <div data-i18n="stats.exp" class="text-xs sm:text-sm font-medium text-brand-4">Años de experiencia</div>
+          </div>
+          <div class="studio-card rounded-2xl p-6 text-left">
+            <div class="font-display text-3xl sm:text-4xl font-bold text-brand-5 mb-1">+150</div>
+            <div data-i18n="stats.projects" class="text-xs sm:text-sm font-medium text-brand-4">Proyectos entregados</div>
+          </div>
+          <div class="studio-card rounded-2xl p-6 text-left">
+            <div class="font-display text-3xl sm:text-4xl font-bold text-brand-4 mb-1">&lt; 2s</div>
+            <div data-i18n="stats.load" class="text-xs sm:text-sm font-medium text-brand-4">Carga WPO promedio</div>
+          </div>
+          <div class="studio-card rounded-2xl p-6 text-left">
+            <div class="font-display text-3xl sm:text-4xl font-bold text-brand-5 mb-1">5.0 <span class="text-amber-500">★</span></div>
+            <div data-i18n="stats.rating" class="text-xs sm:text-sm font-medium text-brand-4">Calificación en Google</div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =========================================================
+         3. SERVICIOS (4 TARJETAS INTERACTIVAS)
+         ========================================================= -->
+    <section id="servicios" class="py-20 sm:py-24 px-4 sm:px-6 lg:px-8 border-t border-brand-2/70">
+      <div class="max-w-7xl mx-auto">
+
+        <div class="reveal max-w-2xl mb-14">
+          <span data-i18n="services.eyebrow" class="inline-block px-3.5 py-1 rounded-full bg-brand-2/60 text-brand-5 font-bold text-xs uppercase tracking-widest mb-4">Especialidades</span>
+          <h2 data-i18n="services.title" class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-brand-5 tracking-tight mb-4">
+            Ingeniería web enfocada en velocidad y resultados
+          </h2>
+          <p data-i18n="services.subtitle" class="text-brand-5/75 text-base sm:text-lg leading-relaxed">
+            Diseño editorial limpio, código optimizado y estrategia de conversión para que tu sitio sea un activo comercial real.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+          <!-- Servicio 1: WordPress & Elementor Pro -->
+          <article class="reveal studio-card rounded-3xl p-8 flex flex-col justify-between group hover:-translate-y-1">
+            <div>
+              <div class="w-12 h-12 rounded-2xl bg-brand-1 border border-brand-2 flex items-center justify-center text-brand-4 mb-6 group-hover:bg-brand-5 group-hover:text-brand-2 group-hover:border-brand-5 transition-colors duration-300">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 5a1 1 0 011-1h14a1 1 0 011 1v2a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM4 13a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H5a1 1 0 01-1-1v-6zM16 13a1 1 0 011-1h2a1 1 0 011 1v6a1 1 0 01-1 1h-2a1 1 0 01-1-1v-6z" />
+                </svg>
+              </div>
+              <h3 data-i18n="services.s1.title" class="font-display text-xl sm:text-2xl font-bold text-brand-5 mb-3">
+                Desarrollo WordPress &amp; Elementor Pro
+              </h3>
+              <p data-i18n="services.s1.desc" class="text-brand-5/75 leading-relaxed mb-6">
+                Maquetación a medida con Contenedores Flexbox y CSS Grid sin sobrecargar el DOM. Sitios 100% responsive, modernos y autoadministrables para tu equipo.
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1 rounded-full bg-brand-1 border border-brand-2 text-xs font-semibold text-brand-5">Flexbox / Grid</span>
+              <span class="px-3 py-1 rounded-full bg-brand-1 border border-brand-2 text-xs font-semibold text-brand-5">Mobile-First</span>
+              <span class="px-3 py-1 rounded-full bg-brand-1 border border-brand-2 text-xs font-semibold text-brand-5">Autoadministrable</span>
+            </div>
+          </article>
+
+          <!-- Servicio 2: Optimización WPO -->
+          <article class="reveal studio-card rounded-3xl p-8 flex flex-col justify-between group hover:-translate-y-1">
+            <div>
+              <div class="w-12 h-12 rounded-2xl bg-brand-1 border border-brand-2 flex items-center justify-center text-brand-4 mb-6 group-hover:bg-brand-5 group-hover:text-brand-2 group-hover:border-brand-5 transition-colors duration-300">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                </svg>
+              </div>
+              <h3 data-i18n="services.s2.title" class="font-display text-xl sm:text-2xl font-bold text-brand-5 mb-3">
+                Optimización WPO (Core Web Vitals)
+              </h3>
+              <p data-i18n="services.s2.desc" class="text-brand-5/75 leading-relaxed mb-6">
+                Auditoría y aceleración real en móvil y escritorio. Limpieza de scripts bloqueantes, imágenes en WebP y ajuste experto de WP Rocket / LiteSpeed para cargar en menos de 2 segundos.
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1 rounded-full bg-brand-1 border border-brand-2 text-xs font-semibold text-brand-5">PageSpeed 95+</span>
+              <span class="px-3 py-1 rounded-full bg-brand-1 border border-brand-2 text-xs font-semibold text-brand-5">WebP &amp; Caché</span>
+              <span class="px-3 py-1 rounded-full bg-brand-1 border border-brand-2 text-xs font-semibold text-brand-5">Carga &lt; 2s</span>
+            </div>
+          </article>
+
+          <!-- Servicio 3: SEO Técnico & Migraciones -->
+          <article class="reveal studio-card rounded-3xl p-8 flex flex-col justify-between group hover:-translate-y-1">
+            <div>
+              <div class="w-12 h-12 rounded-2xl bg-brand-1 border border-brand-2 flex items-center justify-center text-brand-4 mb-6 group-hover:bg-brand-5 group-hover:text-brand-2 group-hover:border-brand-5 transition-colors duration-300">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                </svg>
+              </div>
+              <h3 data-i18n="services.s3.title" class="font-display text-xl sm:text-2xl font-bold text-brand-5 mb-3">
+                SEO Técnico &amp; Migraciones
+              </h3>
+              <p data-i18n="services.s3.desc" class="text-brand-5/75 leading-relaxed mb-6">
+                Migraciones limpias sin pérdida de tráfico (redirecciones 301), arquitectura semántica de encabezados, Search Console, indexación y mantenimiento técnico preventivo.
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1 rounded-full bg-brand-1 border border-brand-2 text-xs font-semibold text-brand-5">Redirecciones 301</span>
+              <span class="px-3 py-1 rounded-full bg-brand-1 border border-brand-2 text-xs font-semibold text-brand-5">SEO On-Page</span>
+              <span class="px-3 py-1 rounded-full bg-brand-1 border border-brand-2 text-xs font-semibold text-brand-5">Cero Caídas</span>
+            </div>
+          </article>
+
+          <!-- Servicio 4: Landing Pages & CRO para Ads -->
+          <article class="reveal studio-card rounded-3xl p-8 flex flex-col justify-between group hover:-translate-y-1">
+            <div>
+              <div class="w-12 h-12 rounded-2xl bg-brand-1 border border-brand-2 flex items-center justify-center text-brand-4 mb-6 group-hover:bg-brand-5 group-hover:text-brand-2 group-hover:border-brand-5 transition-colors duration-300">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+                </svg>
+              </div>
+              <h3 data-i18n="services.s4.title" class="font-display text-xl sm:text-2xl font-bold text-brand-5 mb-3">
+                Landing Pages &amp; CRO para Ads
+              </h3>
+              <p data-i18n="services.s4.desc" class="text-brand-5/75 leading-relaxed mb-6">
+                Páginas de aterrizaje diseñadas para rentabilizar campañas de Meta Ads y Google Ads. Jerarquía persuasiva AIDA, formularios sin fricción y tracking limpio para tu Píxel.
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1 rounded-full bg-brand-1 border border-brand-2 text-xs font-semibold text-brand-5">Meta &amp; Google Ads</span>
+              <span class="px-3 py-1 rounded-full bg-brand-1 border border-brand-2 text-xs font-semibold text-brand-5">Estructura AIDA</span>
+              <span class="px-3 py-1 rounded-full bg-brand-1 border border-brand-2 text-xs font-semibold text-brand-5">Más Conversiones</span>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         4. COMPARADOR INTERACTIVO WPO (BLOQUE ALTO CONTRASTE --color-5)
+         ========================================================= -->
+    <section id="wpo" class="py-20 sm:py-24 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-7xl mx-auto">
+        <div class="contrast-block rounded-[2rem] p-7 sm:p-12 lg:p-16 shadow-dark-block border border-brand-4/30">
+
+          <div class="reveal text-center max-w-3xl mx-auto mb-12">
+            <span data-i18n="wpo.eyebrow" class="inline-block px-3.5 py-1 rounded-full bg-brand-2/15 border border-brand-2/30 text-brand-2 font-bold text-xs uppercase tracking-widest mb-4">
+              Rendimiento Real (WPO)
+            </span>
+            <h2 data-i18n="wpo.title" class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-brand-1 tracking-tight mb-4">
+              Elementor no es lento. Está mal estructurado.
+            </h2>
+            <p data-i18n="wpo.subtitle" class="text-brand-1/80 text-base sm:text-lg mb-8">
+              Alterna entre ambos estados para ver el impacto real en Core Web Vitals de una optimización técnica profesional.
+            </p>
+
+            <!-- Botones de Alternancia -->
+            <div class="inline-flex p-1.5 rounded-full bg-white/10 border border-brand-2/25 backdrop-blur-md" role="tablist" aria-label="Comparador WPO">
+              <button
+                id="wpo-btn-before"
+                type="button"
+                role="tab"
+                aria-selected="false"
+                data-i18n="wpo.btnBefore"
+                class="px-5 sm:px-7 py-2.5 rounded-full text-xs sm:text-sm font-bold transition-all duration-300 text-brand-1/75 hover:text-white cursor-pointer"
+              >
+                Sin optimizar (38)
+              </button>
+              <button
+                id="wpo-btn-after"
+                type="button"
+                role="tab"
+                aria-selected="true"
+                data-i18n="wpo.btnAfter"
+                class="px-5 sm:px-7 py-2.5 rounded-full text-xs sm:text-sm font-bold transition-all duration-300 bg-brand-2 text-brand-5 shadow-md cursor-pointer"
+              >
+                Optimizado por Edwin (98)
+              </button>
+            </div>
+          </div>
+
+          <!-- Panel Interno de Métricas -->
+          <div id="wpo-panel" class="reveal rounded-3xl p-6 sm:p-10 bg-white/[0.06] border border-brand-2/25 transition-all duration-500">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+
+              <!-- Medidor Circular SVG -->
+              <div class="lg:col-span-5 flex flex-col items-center justify-center text-center">
+                <div class="relative w-52 h-52 sm:w-60 sm:h-60 flex items-center justify-center">
+                  <svg class="w-full h-full -rotate-90" viewBox="0 0 180 180" aria-hidden="true">
+                    <circle cx="90" cy="90" r="76" fill="none" stroke="rgba(227, 246, 245, 0.12)" stroke-width="12" />
+                    <circle
+                      id="gauge-circle"
+                      class="gauge-progress"
+                      cx="90"
+                      cy="90"
+                      r="76"
+                      fill="none"
+                      stroke="#A7E0DB"
+                      stroke-width="12"
+                      stroke-linecap="round"
+                      stroke-dasharray="477.52"
+                      stroke-dashoffset="9.55"
+                    />
+                  </svg>
+                  <div class="absolute inset-0 flex flex-col items-center justify-center">
+                    <span id="gauge-score" class="font-display text-6xl sm:text-7xl font-bold text-brand-2 transition-colors duration-500">98</span>
+                    <span class="text-[11px] uppercase tracking-widest text-brand-1/70 font-semibold mt-1">PageSpeed Mobile</span>
+                  </div>
+                </div>
+
+                <div id="wpo-status-badge" class="mt-5 inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brand-2/15 border border-brand-2/35 text-brand-2 text-xs font-semibold">
+                  <span class="w-2 h-2 rounded-full bg-brand-2"></span>
+                  <span id="wpo-status-text">Core Web Vitals: Aprobado</span>
+                </div>
+              </div>
+
+              <!-- 4 Métricas Técnicas + Checklist -->
+              <div class="lg:col-span-7 space-y-6">
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                  <div class="rounded-2xl bg-brand-5/70 border border-brand-2/20 p-4 text-center">
+                    <div id="metric-lcp" class="font-display text-xl sm:text-2xl font-bold text-brand-2 transition-colors">1.1s</div>
+                    <div class="text-[11px] text-brand-1/75 mt-1 font-medium">LCP</div>
+                  </div>
+                  <div class="rounded-2xl bg-brand-5/70 border border-brand-2/20 p-4 text-center">
+                    <div id="metric-cls" class="font-display text-xl sm:text-2xl font-bold text-brand-2 transition-colors">0.01</div>
+                    <div class="text-[11px] text-brand-1/75 mt-1 font-medium">CLS</div>
+                  </div>
+                  <div class="rounded-2xl bg-brand-5/70 border border-brand-2/20 p-4 text-center">
+                    <div id="metric-dom" class="font-display text-xl sm:text-2xl font-bold text-brand-2 transition-colors">460</div>
+                    <div data-i18n="wpo.mDom" class="text-[11px] text-brand-1/75 mt-1 font-medium">Nodos DOM</div>
+                  </div>
+                  <div class="rounded-2xl bg-brand-5/70 border border-brand-2/20 p-4 text-center">
+                    <div id="metric-load" class="font-display text-xl sm:text-2xl font-bold text-brand-2 transition-colors">1.4s</div>
+                    <div data-i18n="wpo.mLoad" class="text-[11px] text-brand-1/75 mt-1 font-medium">Tiempo de carga</div>
+                  </div>
+                </div>
+
+                <ul id="wpo-checklist" class="space-y-3"></ul>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         5. PORTAFOLIO DE PROYECTOS REALES (4 MOCKUPS ADAPTADOS)
+         ========================================================= -->
+    <section id="portafolio" class="py-20 sm:py-24 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-7xl mx-auto">
+
+        <div class="reveal flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
+          <div class="max-w-2xl">
+            <span data-i18n="portfolio.eyebrow" class="inline-block px-3.5 py-1 rounded-full bg-brand-2/60 text-brand-5 font-bold text-xs uppercase tracking-widest mb-4">Portafolio Real</span>
+            <h2 data-i18n="portfolio.title" class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-brand-5 tracking-tight">
+              Proyectos en producción
+            </h2>
+          </div>
+          <p data-i18n="portfolio.subtitle" class="text-brand-5/75 max-w-md text-sm sm:text-base leading-relaxed">
+            Webs activas para clientes en Costa Rica, El Salvador, España y Latinoamérica construidas bajo criterios de velocidad, SEO y conversión.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+
+          <!-- PROYECTO 1: Grupo Poïesis & Psicólogos en Costa Rica -->
+          <article class="reveal studio-card rounded-3xl overflow-hidden flex flex-col group hover:-translate-y-1.5">
+            <!-- Mockup de Navegador Editorial -->
+            <div class="p-4 sm:p-5 bg-gradient-to-br from-brand-1 to-brand-2/50 border-b border-brand-2/70">
+              <div class="rounded-2xl overflow-hidden border border-brand-2 bg-white shadow-md">
+                <div class="flex items-center justify-between px-3.5 py-2.5 bg-brand-1/80 border-b border-brand-2/70">
+                  <div class="flex items-center gap-1.5">
+                    <span class="w-2.5 h-2.5 rounded-full bg-brand-5/35"></span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-brand-4/45"></span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-brand-3"></span>
+                  </div>
+                  <div class="px-3 py-0.5 rounded-full bg-white border border-brand-2 text-[10px] text-brand-5/75 font-mono truncate">grupopoiesis.com • psicologosencostarica.com</div>
+                  <div class="w-4"></div>
+                </div>
+                <div class="p-5 h-48 flex flex-col justify-between bg-gradient-to-br from-brand-5 via-brand-4 to-brand-3 text-white">
+                  <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-2">
+                      <span class="w-7 h-7 rounded-lg bg-brand-2 text-brand-5 flex items-center justify-center text-xs font-bold">GP</span>
+                      <span class="text-xs font-display font-bold tracking-wide">Grupo Poïesis</span>
+                    </div>
+                    <span class="px-2.5 py-0.5 rounded-full bg-white/15 border border-white/25 text-brand-1 text-[10px] font-semibold">Costa Rica</span>
+                  </div>
+                  <div class="grid grid-cols-3 gap-3 items-end pt-3">
+                    <div class="col-span-2 space-y-2">
+                      <div class="h-2.5 w-5/6 rounded-full bg-white/90"></div>
+                      <div class="h-2 w-2/3 rounded-full bg-brand-2/85"></div>
+                      <div class="flex gap-2 pt-2">
+                        <span class="px-2.5 py-1 rounded-md bg-brand-2 text-brand-5 text-[10px] font-bold">Agendar Cita</span>
+                        <span class="px-2.5 py-1 rounded-md bg-white/15 text-brand-1 text-[10px] font-medium">Ecosistema Web</span>
+                      </div>
+                    </div>
+                    <div class="rounded-xl bg-brand-5/75 border border-brand-2/30 p-2.5 text-center">
+                      <div class="text-[9px] uppercase tracking-wider text-brand-2">SEO + WPO</div>
+                      <div class="font-display text-lg font-bold text-white">96/100</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="p-7 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="flex flex-wrap gap-2 mb-4">
+                  <span class="px-2.5 py-1 rounded-md bg-brand-2/45 text-[11px] font-bold text-brand-5">Ecosistema Salud</span>
+                  <span class="px-2.5 py-1 rounded-md bg-brand-1 border border-brand-2 text-[11px] font-semibold text-brand-4">SEO Técnico</span>
+                  <span class="px-2.5 py-1 rounded-md bg-brand-1 border border-brand-2 text-[11px] font-semibold text-brand-4">WPO &amp; Soporte</span>
+                </div>
+                <h3 class="font-display text-xl sm:text-2xl font-bold text-brand-5 mb-2.5">
+                  Grupo Poïesis &amp; Psicólogos en Costa Rica
+                </h3>
+                <p data-i18n="portfolio.p1.desc" class="text-sm text-brand-5/75 leading-relaxed mb-6">
+                  Ecosistema web de psicología y salud mental en Costa Rica. Mantenimiento continuo, arquitectura SEO técnico y optimización de velocidad WPO para los portales del grupo.
+                </p>
+              </div>
+              <div class="flex flex-wrap items-center gap-3 pt-4 border-t border-brand-2/60">
+                <a
+                  href="https://grupopoiesis.com/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-brand-5 hover:bg-brand-4 text-white text-xs sm:text-sm font-semibold transition-colors"
+                >
+                  <span data-i18n="portfolio.p1.link1">Grupo Poïesis ↗</span>
+                </a>
+                <a
+                  href="https://www.psicologosencostarica.com/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-brand-1 hover:bg-brand-2/60 border border-brand-2 text-brand-5 text-xs sm:text-sm font-semibold transition-colors"
+                >
+                  <span data-i18n="portfolio.p1.link2">Psicólogos CR ↗</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- PROYECTO 2: Sanjurjo Arquitectos -->
+          <article class="reveal studio-card rounded-3xl overflow-hidden flex flex-col group hover:-translate-y-1.5">
+            <div class="p-4 sm:p-5 bg-gradient-to-br from-brand-1 to-brand-2/50 border-b border-brand-2/70">
+              <div class="rounded-2xl overflow-hidden border border-brand-2 bg-white shadow-md">
+                <div class="flex items-center justify-between px-3.5 py-2.5 bg-brand-1/80 border-b border-brand-2/70">
+                  <div class="flex items-center gap-1.5">
+                    <span class="w-2.5 h-2.5 rounded-full bg-brand-5/35"></span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-brand-4/45"></span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-brand-3"></span>
+                  </div>
+                  <div class="px-3 py-0.5 rounded-full bg-white border border-brand-2 text-[10px] text-brand-5/75 font-mono">sanjurjoarquitectos.com</div>
+                  <div class="w-4"></div>
+                </div>
+                <div class="p-5 h-48 flex flex-col justify-between bg-gradient-to-br from-white via-brand-1/60 to-brand-2/40">
+                  <div class="flex items-center justify-between border-b border-brand-2 pb-2.5">
+                    <span class="text-[11px] font-display font-bold tracking-[0.22em] uppercase text-brand-5">SANJURJO</span>
+                    <span class="text-[10px] uppercase tracking-widest text-brand-4 font-semibold">Arquitectura</span>
+                  </div>
+                  <div class="grid grid-cols-3 gap-2.5 pt-3 flex-1 items-end">
+                    <div class="col-span-2 h-28 rounded-xl bg-brand-5 p-3.5 flex flex-col justify-end">
+                      <div class="h-2 w-2/3 bg-brand-1 rounded-full mb-1.5"></div>
+                      <div class="h-1.5 w-1/3 bg-brand-2 rounded-full"></div>
+                    </div>
+                    <div class="h-28 rounded-xl bg-white border border-brand-2 p-2.5 flex flex-col justify-between">
+                      <span class="text-[9px] text-brand-4 font-bold uppercase">WebP</span>
+                      <div class="space-y-1.5">
+                        <div class="h-1.5 w-full bg-brand-3/60 rounded-full"></div>
+                        <div class="h-1.5 w-2/3 bg-brand-2 rounded-full"></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="p-7 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="flex flex-wrap gap-2 mb-4">
+                  <span class="px-2.5 py-1 rounded-md bg-brand-2/45 text-[11px] font-bold text-brand-5">Arquitectura</span>
+                  <span class="px-2.5 py-1 rounded-md bg-brand-1 border border-brand-2 text-[11px] font-semibold text-brand-4">Galerías WebP</span>
+                  <span class="px-2.5 py-1 rounded-md bg-brand-1 border border-brand-2 text-[11px] font-semibold text-brand-4">Carga Rápida</span>
+                </div>
+                <h3 class="font-display text-xl sm:text-2xl font-bold text-brand-5 mb-2.5">
+                  Sanjurjo Arquitectos
+                </h3>
+                <p data-i18n="portfolio.p2.desc" class="text-sm text-brand-5/75 leading-relaxed mb-6">
+                  Sitio corporativo y portafolio de arquitectura. Estética minimalista con galerías fotográficas en WebP optimizadas para cargar sin retrasos en cualquier pantalla.
+                </p>
+              </div>
+              <div class="pt-4 border-t border-brand-2/60">
+                <a
+                  href="https://sanjurjoarquitectos.com/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-2 text-sm font-bold text-brand-4 hover:text-brand-5 transition-colors"
+                >
+                  <span data-i18n="portfolio.visit">Visitar sitio en vivo</span>
+                  <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- PROYECTO 3: Dentalcop -->
+          <article class="reveal studio-card rounded-3xl overflow-hidden flex flex-col group hover:-translate-y-1.5">
+            <div class="p-4 sm:p-5 bg-gradient-to-br from-brand-1 to-brand-2/50 border-b border-brand-2/70">
+              <div class="rounded-2xl overflow-hidden border border-brand-2 bg-white shadow-md">
+                <div class="flex items-center justify-between px-3.5 py-2.5 bg-brand-1/80 border-b border-brand-2/70">
+                  <div class="flex items-center gap-1.5">
+                    <span class="w-2.5 h-2.5 rounded-full bg-brand-5/35"></span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-brand-4/45"></span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-brand-3"></span>
+                  </div>
+                  <div class="px-3 py-0.5 rounded-full bg-white border border-brand-2 text-[10px] text-brand-5/75 font-mono">dentalcop.com.sv</div>
+                  <div class="w-4"></div>
+                </div>
+                <div class="p-5 h-48 flex flex-col justify-between bg-gradient-to-br from-brand-4 via-brand-3 to-brand-2/85 text-white">
+                  <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-2">
+                      <span class="w-7 h-7 rounded-lg bg-white text-brand-4 flex items-center justify-center text-sm font-bold">+</span>
+                      <span class="text-xs font-display font-bold">Dentalcop</span>
+                    </div>
+                    <span class="px-2.5 py-1 rounded-full bg-brand-5 text-brand-1 text-[10px] font-bold">Reservar Cita</span>
+                  </div>
+                  <div class="my-auto pt-3">
+                    <div class="h-2.5 w-3/4 rounded-full bg-white/95 mb-2"></div>
+                    <div class="h-2 w-1/2 rounded-full bg-brand-1/85 mb-4"></div>
+                    <div class="flex items-center gap-2">
+                      <span class="px-3 py-1 rounded-lg bg-brand-5/85 text-brand-1 text-[10px] font-semibold">CRO Clínico</span>
+                      <span class="px-3 py-1 rounded-lg bg-white/25 text-white text-[10px] font-semibold">El Salvador</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="p-7 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="flex flex-wrap gap-2 mb-4">
+                  <span class="px-2.5 py-1 rounded-md bg-brand-2/45 text-[11px] font-bold text-brand-5">Clínica Dental</span>
+                  <span class="px-2.5 py-1 rounded-md bg-brand-1 border border-brand-2 text-[11px] font-semibold text-brand-4">UX/UI &amp; CRO</span>
+                  <span class="px-2.5 py-1 rounded-md bg-brand-1 border border-brand-2 text-[11px] font-semibold text-brand-4">Reservas</span>
+                </div>
+                <h3 class="font-display text-xl sm:text-2xl font-bold text-brand-5 mb-2.5">
+                  Dentalcop
+                </h3>
+                <p data-i18n="portfolio.p3.desc" class="text-sm text-brand-5/75 leading-relaxed mb-6">
+                  Clínica odontológica en El Salvador. Diseño UX/UI confiable y claro orientado a la captación de pacientes, solicitud directa de citas y conversión (CRO).
+                </p>
+              </div>
+              <div class="pt-4 border-t border-brand-2/60">
+                <a
+                  href="https://dentalcop.com.sv/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-2 text-sm font-bold text-brand-4 hover:text-brand-5 transition-colors"
+                >
+                  <span data-i18n="portfolio.visit">Visitar sitio en vivo</span>
+                  <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- PROYECTO 4: Isabel Pino -->
+          <article class="reveal studio-card rounded-3xl overflow-hidden flex flex-col group hover:-translate-y-1.5">
+            <div class="p-4 sm:p-5 bg-gradient-to-br from-brand-1 to-brand-2/50 border-b border-brand-2/70">
+              <div class="rounded-2xl overflow-hidden border border-brand-2 bg-white shadow-md">
+                <div class="flex items-center justify-between px-3.5 py-2.5 bg-brand-1/80 border-b border-brand-2/70">
+                  <div class="flex items-center gap-1.5">
+                    <span class="w-2.5 h-2.5 rounded-full bg-brand-5/35"></span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-brand-4/45"></span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-brand-3"></span>
+                  </div>
+                  <div class="px-3 py-0.5 rounded-full bg-white border border-brand-2 text-[10px] text-brand-5/75 font-mono">isabelpino.es</div>
+                  <div class="w-4"></div>
+                </div>
+                <div class="p-5 h-48 flex flex-col justify-between bg-gradient-to-br from-brand-5 via-[#33467D] to-brand-4 text-white">
+                  <div class="flex items-center justify-between">
+                    <span class="text-xs font-display font-bold tracking-wider">ISABEL PINO</span>
+                    <span class="px-2.5 py-0.5 rounded-full bg-brand-2/25 border border-brand-2/40 text-[10px] text-brand-1 font-semibold">España</span>
+                  </div>
+                  <div class="grid grid-cols-5 gap-3 items-center pt-3">
+                    <div class="col-span-3 space-y-2">
+                      <div class="h-2.5 w-full rounded-full bg-white/90"></div>
+                      <div class="h-2 w-4/5 rounded-full bg-brand-2/75"></div>
+                      <div class="h-7 w-28 rounded-full bg-brand-3 mt-2"></div>
+                    </div>
+                    <div class="col-span-2 h-24 rounded-xl bg-white/10 border border-brand-2/25 flex flex-col items-center justify-center p-2">
+                      <div class="w-9 h-9 rounded-full bg-brand-2/35 border border-brand-2/60 mb-1.5"></div>
+                      <div class="h-1.5 w-12 rounded-full bg-brand-1/60"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="p-7 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="flex flex-wrap gap-2 mb-4">
+                  <span class="px-2.5 py-1 rounded-md bg-brand-2/45 text-[11px] font-bold text-brand-5">Marca Personal</span>
+                  <span class="px-2.5 py-1 rounded-md bg-brand-1 border border-brand-2 text-[11px] font-semibold text-brand-4">Elementor Pro</span>
+                  <span class="px-2.5 py-1 rounded-md bg-brand-1 border border-brand-2 text-[11px] font-semibold text-brand-4">SEO &amp; CRO</span>
+                </div>
+                <h3 class="font-display text-xl sm:text-2xl font-bold text-brand-5 mb-2.5">
+                  Isabel Pino
+                </h3>
+                <p data-i18n="portfolio.p4.desc" class="text-sm text-brand-5/75 leading-relaxed mb-6">
+                  Marca personal y servicios profesionales en España. Maquetación limpia en WordPress + Elementor Pro orientada a posicionamiento orgánico y conversión de clientes.
+                </p>
+              </div>
+              <div class="pt-4 border-t border-brand-2/60">
+                <a
+                  href="https://isabelpino.es/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-2 text-sm font-bold text-brand-4 hover:text-brand-5 transition-colors"
+                >
+                  <span data-i18n="portfolio.visit">Visitar sitio en vivo</span>
+                  <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         6. SECCIÓN DE RESEÑAS DE GOOGLE (5.0 ★ / 8 RESEÑAS)
+         ========================================================= -->
+    <section id="resenas" class="py-20 sm:py-24 px-4 sm:px-6 lg:px-8 border-t border-brand-2/70">
+      <div class="max-w-7xl mx-auto">
+
+        <!-- Cabecera Google Business Profile -->
+        <div class="reveal studio-card rounded-3xl p-7 sm:p-10 mb-10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
+          <div class="flex flex-col sm:flex-row sm:items-center gap-5">
+            <div class="w-16 h-16 rounded-2xl bg-brand-1 border border-brand-2 flex items-center justify-center shadow-sm shrink-0">
+              <svg class="w-9 h-9" viewBox="0 0 24 24" aria-hidden="true">
+                <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/>
+                <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"/>
+                <path fill="#FBBC05" d="M5.27 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.98-3.09z"/>
+                <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/>
+              </svg>
+            </div>
+
+            <div>
+              <span data-i18n="reviews.eyebrow" class="text-xs font-bold uppercase tracking-widest text-brand-4">Reseñas Verificadas</span>
+              <h2 class="font-display text-2xl sm:text-3xl font-bold text-brand-5 mt-0.5">
+                Edwin Devs | Soluciones Webs
+              </h2>
+              <div class="flex flex-wrap items-center gap-3 mt-2">
+                <span class="font-display text-2xl font-bold text-brand-5">5.0 <span class="text-brand-4 text-base font-normal">/ 5.0</span></span>
+                <div class="flex items-center gap-0.5 text-amber-500" aria-label="5 de 5 estrellas">
+                  <svg class="w-5 h-5 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                  <svg class="w-5 h-5 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                  <svg class="w-5 h-5 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                  <svg class="w-5 h-5 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                  <svg class="w-5 h-5 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                </div>
+                <span data-i18n="reviews.basedOn" class="text-sm font-medium text-brand-5/70">Basado en 8 reseñas en Google</span>
+              </div>
+            </div>
+          </div>
+
+          <a
+            href="https://www.google.com/maps/place/Edwin+Devs+%7C+Soluciones+Webs/@10.1778486,-67.452817,17z/data=!4m8!3m7!1s0x8e8021dcdf5ac8bd:0x932e1cc91a15e611!8m2!3d10.1778434!4d-67.4479461!9m1!1b1!16s%2Fg%2F11nnnc901p"
+            target="_blank"
+            rel="noopener noreferrer"
+            data-i18n="reviews.btnGoogle"
+            class="btn-primary shrink-0 inline-flex items-center gap-2 px-6 py-3.5 rounded-full font-bold text-sm shadow-sm"
+          >
+            Ver todas en Google ↗
+          </a>
+        </div>
+
+        <!-- Contenedor dinámico renderizado desde GOOGLE_REVIEWS -->
+        <div id="google-reviews-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
+
+      </div>
+    </section>
+
+    <!-- =========================================================
+         7. BANNER B2B PARA AGENCIAS (--color-5) + CONTACTO
+         ========================================================= -->
+    <section id="agencias" class="py-12 sm:py-16 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-7xl mx-auto">
+        <div class="reveal contrast-block rounded-[2rem] p-8 sm:p-12 lg:p-14 shadow-dark-block border border-brand-4/30">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+            <div class="lg:col-span-8 space-y-5">
+              <span data-i18n="agency.badge" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-2/15 border border-brand-2/35 text-brand-2 text-xs font-bold uppercase tracking-wider">
+                Partner Técnico B2B • White-Label
+              </span>
+              <h2 data-i18n="agency.title" class="font-display text-3xl sm:text-4xl font-bold text-brand-1 leading-tight">
+                ¿Diriges una agencia, diseñas o gestionas Meta / Google Ads?
+              </h2>
+              <p data-i18n="agency.desc" class="text-brand-1/80 text-base sm:text-lg leading-relaxed max-w-2xl">
+                Me integro como tu brazo técnico en WordPress, Elementor Pro, WPO y CRO bajo modalidad freelance o marca blanca. Entregas puntuales, comunicación directa y webs rápidas que potencian el ROI de tus campañas.
+              </p>
+              <div class="flex flex-wrap gap-3 pt-1">
+                <span data-i18n="agency.tag1" class="px-3.5 py-1.5 rounded-full bg-white/10 border border-brand-2/25 text-xs font-semibold text-brand-1">✓ Landing Pages para Ads</span>
+                <span data-i18n="agency.tag2" class="px-3.5 py-1.5 rounded-full bg-white/10 border border-brand-2/25 text-xs font-semibold text-brand-1">✓ Rescates y Velocidad WPO</span>
+                <span data-i18n="agency.tag3" class="px-3.5 py-1.5 rounded-full bg-white/10 border border-brand-2/25 text-xs font-semibold text-brand-1">✓ Confidencialidad White-Label</span>
+              </div>
+            </div>
+
+            <div class="lg:col-span-4 flex lg:justify-end">
+              <a
+                href="https://wa.me/message/LDGUUSUVY2WPF1"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-full bg-brand-2 hover:bg-brand-1 text-brand-5 font-bold text-base transition-all hover:-translate-y-0.5 shadow-lg"
+              >
+                <span data-i18n="agency.cta">Cotizar Alianza B2B</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN DE CONTACTO -->
+    <section id="contacto" class="py-20 sm:py-24 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-7xl mx-auto">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+
+          <!-- Columna Izquierda: Canales Directos -->
+          <div class="reveal lg:col-span-5 space-y-8">
+            <div>
+              <span data-i18n="contact.eyebrow" class="inline-block px-3.5 py-1 rounded-full bg-brand-2/60 text-brand-5 font-bold text-xs uppercase tracking-widest mb-4">Contacto Directo</span>
+              <h2 data-i18n="contact.title" class="font-display text-3xl sm:text-4xl font-bold text-brand-5 tracking-tight mb-4">
+                Impulsemos tu próximo proyecto web
+              </h2>
+              <p data-i18n="contact.subtitle" class="text-brand-5/75 text-base leading-relaxed">
+                Cuéntame qué necesitas construir, rediseñar o acelerar. Trabajo en remoto desde Venezuela (GMT-4) con horario totalmente compatible con LATAM, EE. UU. y España.
+              </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <!-- WhatsApp -->
+              <a
+                href="https://wa.me/message/LDGUUSUVY2WPF1"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="studio-card rounded-2xl p-4 flex items-center gap-3.5 group"
+              >
+                <div class="w-10 h-10 rounded-xl bg-brand-1 border border-brand-2 flex items-center justify-center text-brand-4 group-hover:bg-brand-5 group-hover:text-brand-2 transition-colors shrink-0">
+                  <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12.031 2C6.504 2 2.008 6.495 2.008 12.022c0 1.766.462 3.49 1.339 5.012L2 22l5.107-1.339a9.97 9.97 0 004.924 1.298h.004c5.526 0 10.022-4.496 10.022-10.022A9.963 9.963 0 0019.124 4.93 9.96 9.96 0 0012.031 2zm5.858 14.228c-.248.698-1.437 1.333-1.995 1.417-.515.077-1.182.109-1.908-.122-.442-.14-1.01-.328-1.737-.642-3.058-1.32-5.055-4.402-5.208-4.606-.152-.204-1.242-1.653-1.242-3.153 0-1.5.787-2.238 1.066-2.543.279-.305.609-.381.812-.381.203 0 .406.002.584.011.188.009.439-.071.687.525.254.61.863 2.108.939 2.261.076.152.127.33.025.533-.101.203-.152.33-.305.508-.152.178-.32.397-.457.533-.152.152-.31.318-.133.623.178.305.789 1.302 1.695 2.109 1.164 1.038 2.146 1.36 2.451 1.512.305.152.482.127.66-.076.178-.203.762-.889.965-1.194.203-.305.406-.254.686-.152.279.101 1.778.838 2.083.99.305.152.508.229.584.356.076.127.076.736-.172 1.434z"/></svg>
+                </div>
+                <div class="min-w-0">
+                  <div class="text-sm font-bold text-brand-5 group-hover:text-brand-4 transition-colors">WhatsApp</div>
+                  <div data-i18n="contact.waSub" class="text-xs text-brand-5/65 truncate">Respuesta rápida</div>
+                </div>
+              </a>
+
+              <!-- LinkedIn -->
+              <a
+                href="https://www.linkedin.com/in/edwin-castellano/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="studio-card rounded-2xl p-4 flex items-center gap-3.5 group"
+              >
+                <div class="w-10 h-10 rounded-xl bg-brand-1 border border-brand-2 flex items-center justify-center text-brand-4 group-hover:bg-brand-5 group-hover:text-brand-2 transition-colors shrink-0">
+                  <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+                </div>
+                <div class="min-w-0">
+                  <div class="text-sm font-bold text-brand-5 group-hover:text-brand-4 transition-colors">LinkedIn</div>
+                  <div class="text-xs text-brand-5/65 truncate">/in/edwin-castellano</div>
+                </div>
+              </a>
+
+              <!-- Instagram -->
+              <a
+                href="https://www.instagram.com/edwindevs/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="studio-card rounded-2xl p-4 flex items-center gap-3.5 group"
+              >
+                <div class="w-10 h-10 rounded-xl bg-brand-1 border border-brand-2 flex items-center justify-center text-brand-4 group-hover:bg-brand-5 group-hover:text-brand-2 transition-colors shrink-0">
+                  <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/></svg>
+                </div>
+                <div class="min-w-0">
+                  <div class="text-sm font-bold text-brand-5 group-hover:text-brand-4 transition-colors">Instagram</div>
+                  <div class="text-xs text-brand-5/65 truncate">@edwindevs</div>
+                </div>
+              </a>
+
+              <!-- Google Maps Profile -->
+              <a
+                href="https://www.google.com/maps/place/Edwin+Devs+%7C+Soluciones+Webs/@10.1778486,-67.452817,17z/data=!4m8!3m7!1s0x8e8021dcdf5ac8bd:0x932e1cc91a15e611!8m2!3d10.1778434!4d-67.4479461!9m1!1b1!16s%2Fg%2F11nnnc901p"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="studio-card rounded-2xl p-4 flex items-center gap-3.5 group"
+              >
+                <div class="w-10 h-10 rounded-xl bg-brand-1 border border-brand-2 flex items-center justify-center text-amber-500 group-hover:bg-brand-5 group-hover:text-amber-400 transition-colors shrink-0">
+                  <svg class="w-5 h-5 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                </div>
+                <div class="min-w-0">
+                  <div class="text-sm font-bold text-brand-5 group-hover:text-brand-4 transition-colors">Google Profile</div>
+                  <div class="text-xs text-brand-5/65 truncate">5.0 ★ (8 reseñas)</div>
+                </div>
+              </a>
+            </div>
+          </div>
+
+          <!-- Columna Derecha: Formulario sin servidor (WhatsApp + Copiar resumen) -->
+          <div class="reveal lg:col-span-7">
+            <div class="studio-card rounded-3xl p-7 sm:p-10">
+              <div class="mb-6">
+                <h3 data-i18n="form.heading" class="font-display text-xl sm:text-2xl font-bold text-brand-5">Envíame los detalles de tu proyecto</h3>
+                <p data-i18n="form.subheading" class="text-xs sm:text-sm text-brand-5/70 mt-1">
+                  Genera tu mensaje listo para pegar en WhatsApp o cópialo al portapapeles con un clic.
+                </p>
+              </div>
+
+              <form id="contact-form" novalidate class="space-y-5">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                  <div>
+                    <label for="input-name" data-i18n="form.nameLabel" class="block text-xs font-bold uppercase tracking-wider text-brand-5 mb-2">Tu Nombre / Empresa</label>
+                    <input
+                      id="input-name"
+                      name="name"
+                      type="text"
+                      required
+                      placeholder="Ej. Carlos / Agencia Digital"
+                      class="w-full px-4 py-3.5 rounded-xl bg-brand-1/60 border border-brand-2 text-brand-5 placeholder-brand-5/45 text-sm focus:outline-none focus:bg-white focus:border-brand-4 focus:ring-2 focus:ring-brand-3/30 transition-all"
+                    />
+                  </div>
+
+                  <div>
+                    <label for="input-project" data-i18n="form.projectLabel" class="block text-xs font-bold uppercase tracking-wider text-brand-5 mb-2">Tipo de Proyecto</label>
+                    <select
+                      id="input-project"
+                      name="projectType"
+                      class="w-full px-4 py-3.5 rounded-xl bg-brand-1/60 border border-brand-2 text-brand-5 text-sm focus:outline-none focus:bg-white focus:border-brand-4 focus:ring-2 focus:ring-brand-3/30 transition-all cursor-pointer"
+                    >
+                      <option value="Desarrollo WordPress & Elementor Pro" data-i18n="form.optWp">Desarrollo WordPress &amp; Elementor Pro</option>
+                      <option value="Optimización WPO (Core Web Vitals)" data-i18n="form.optWpo">Optimización WPO (Core Web Vitals)</option>
+                      <option value="SEO Técnico & Migraciones" data-i18n="form.optSeo">SEO Técnico &amp; Migraciones</option>
+                      <option value="Landing Page & CRO para Ads" data-i18n="form.optLanding">Landing Page &amp; CRO para Ads</option>
+                      <option value="Alianza B2B / Partner para Agencia" data-i18n="form.optAgency">Alianza B2B / Partner para Agencia</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div>
+                  <label for="input-message" data-i18n="form.msgLabel" class="block text-xs font-bold uppercase tracking-wider text-brand-5 mb-2">Cuéntame sobre tu proyecto</label>
+                  <textarea
+                    id="input-message"
+                    name="message"
+                    rows="4"
+                    required
+                    placeholder="Comparte la URL de tu web actual (si tienes), objetivos y plazo estimado..."
+                    class="w-full px-4 py-3.5 rounded-xl bg-brand-1/60 border border-brand-2 text-brand-5 placeholder-brand-5/45 text-sm focus:outline-none focus:bg-white focus:border-brand-4 focus:ring-2 focus:ring-brand-3/30 transition-all resize-none"
+                  ></textarea>
+                </div>
+
+                <!-- Mensajes de estado inline (sin alert) -->
+                <div id="form-error" class="hidden px-4 py-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs sm:text-sm font-semibold"></div>
+                <div id="form-feedback" class="hidden px-4 py-3 rounded-xl bg-brand-1 border border-brand-3 text-brand-5 text-xs sm:text-sm font-semibold"></div>
+
+                <!-- Acciones: Abrir WhatsApp + Copiar Resumen -->
+                <div class="flex flex-col sm:flex-row gap-3 pt-1">
+                  <button
+                    type="submit"
+                    class="btn-primary flex-1 py-4 px-6 rounded-xl font-bold text-sm sm:text-base cursor-pointer flex items-center justify-center gap-2.5"
+                  >
+                    <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M12.031 2C6.504 2 2.008 6.495 2.008 12.022c0 1.766.462 3.49 1.339 5.012L2 22l5.107-1.339a9.97 9.97 0 004.924 1.298h.004c5.526 0 10.022-4.496 10.022-10.022A9.963 9.963 0 0019.124 4.93 9.96 9.96 0 0012.031 2zm5.858 14.228c-.248.698-1.437 1.333-1.995 1.417-.515.077-1.182.109-1.908-.122-.442-.14-1.01-.328-1.737-.642-3.058-1.32-5.055-4.402-5.208-4.606-.152-.204-1.242-1.653-1.242-3.153 0-1.5.787-2.238 1.066-2.543.279-.305.609-.381.812-.381.203 0 .406.002.584.011.188.009.439-.071.687.525.254.61.863 2.108.939 2.261.076.152.127.33.025.533-.101.203-.152.33-.305.508-.152.178-.32.397-.457.533-.152.152-.31.318-.133.623.178.305.789 1.302 1.695 2.109 1.164 1.038 2.146 1.36 2.451 1.512.305.152.482.127.66-.076.178-.203.762-.889.965-1.194.203-.305.406-.254.686-.152.279.101 1.778.838 2.083.99.305.152.508.229.584.356.076.127.076.736-.172 1.434z"/>
+                    </svg>
+                    <span data-i18n="form.submit">Abrir WhatsApp</span>
+                  </button>
+
+                  <button
+                    id="copy-summary-btn"
+                    type="button"
+                    class="sm:w-auto py-4 px-5 rounded-xl bg-brand-1 hover:bg-brand-2/60 border border-brand-2 hover:border-brand-3 text-brand-5 font-bold text-sm transition-all cursor-pointer flex items-center justify-center gap-2"
+                  >
+                    <svg class="w-4 h-4 text-brand-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                    </svg>
+                    <span data-i18n="form.copyBtn">Copiar resumen</span>
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================================================
+       8. FOOTER EN --color-5
+       ========================================================= -->
+  <footer class="relative z-10 bg-brand-5 text-brand-1 py-12 px-4 sm:px-6 lg:px-8 border-t border-brand-4/30">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-8">
+      <div class="text-center md:text-left">
+        <a href="#inicio" class="font-display text-xl font-bold text-white inline-flex items-center gap-1">
+          <span>Edwin Devs</span>
+          <span class="w-2 h-2 rounded-full bg-brand-2 inline-block mt-1"></span>
+        </a>
+        <p class="text-xs text-brand-1/75 mt-1.5" data-i18n="footer.copy">
+          © 2026 Edwin Devs | Soluciones Webs. Todos los derechos reservados.
+        </p>
+      </div>
+
+      <!-- Enlaces rápidos -->
+      <nav class="flex flex-wrap items-center justify-center gap-6 text-xs sm:text-sm font-medium text-brand-1/80" aria-label="Enlaces del pie de página">
+        <a href="#servicios" data-i18n="nav.services" class="hover:text-brand-2 transition-colors">Servicios</a>
+        <a href="#wpo" data-i18n="nav.wpo" class="hover:text-brand-2 transition-colors">WPO</a>
+        <a href="#portafolio" data-i18n="nav.portfolio" class="hover:text-brand-2 transition-colors">Portafolio</a>
+        <a href="#resenas" data-i18n="nav.reviews" class="hover:text-brand-2 transition-colors">Reseñas</a>
+        <a href="#contacto" data-i18n="nav.contact" class="hover:text-brand-2 transition-colors">Contacto</a>
+      </nav>
+
+      <!-- Redes -->
+      <div class="flex items-center gap-3">
+        <a
+          href="https://www.linkedin.com/in/edwin-castellano/"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="LinkedIn"
+          class="w-9 h-9 rounded-full bg-white/10 border border-brand-2/25 hover:bg-brand-2 hover:text-brand-5 text-brand-1 flex items-center justify-center transition-all"
+        >
+          <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+        </a>
+        <a
+          href="https://www.instagram.com/edwindevs/"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Instagram"
+          class="w-9 h-9 rounded-full bg-white/10 border border-brand-2/25 hover:bg-brand-2 hover:text-brand-5 text-brand-1 flex items-center justify-center transition-all"
+        >
+          <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/></svg>
+        </a>
+        <a
+          href="https://wa.me/message/LDGUUSUVY2WPF1"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="WhatsApp"
+          class="w-9 h-9 rounded-full bg-white/10 border border-brand-2/25 hover:bg-brand-2 hover:text-brand-5 text-brand-1 flex items-center justify-center transition-all"
+        >
+          <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12.031 2C6.504 2 2.008 6.495 2.008 12.022c0 1.766.462 3.49 1.339 5.012L2 22l5.107-1.339a9.97 9.97 0 004.924 1.298h.004c5.526 0 10.022-4.496 10.022-10.022A9.963 9.963 0 0019.124 4.93 9.96 9.96 0 0012.031 2zm5.858 14.228c-.248.698-1.437 1.333-1.995 1.417-.515.077-1.182.109-1.908-.122-.442-.14-1.01-.328-1.737-.642-3.058-1.32-5.055-4.402-5.208-4.606-.152-.204-1.242-1.653-1.242-3.153 0-1.5.787-2.238 1.066-2.543.279-.305.609-.381.812-.381.203 0 .406.002.584.011.188.009.439-.071.687.525.254.61.863 2.108.939 2.261.076.152.127.33.025.533-.101.203-.152.33-.305.508-.152.178-.32.397-.457.533-.152.152-.31.318-.133.623.178.305.789 1.302 1.695 2.109 1.164 1.038 2.146 1.36 2.451 1.512.305.152.482.127.66-.076.178-.203.762-.889.965-1.194.203-.305.406-.254.686-.152.279.101 1.778.838 2.083.99.305.152.508.229.584.356.076.127.076.736-.172 1.434z"/></svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       JAVASCRIPT PURO: GOOGLE_REVIEWS, I18N, WPO, WHATSAPP & COPY
+       ========================================================= -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* ---------------------------------------------------------
+         ARREGLO EDITABLE DE RESEÑAS DE GOOGLE
+         Edita aquí los nombres, roles y textos literales de tus
+         reseñas de Google Business Profile cuando desees.
+         --------------------------------------------------------- */
+      const GOOGLE_REVIEWS = [
+        {
+          initials: 'GP',
+          author: { es: 'Cliente verificado en Google', en: 'Verified Google Client' },
+          role: { es: 'Optimización WordPress & WPO', en: 'WordPress & WPO Optimization' },
+          rating: 5,
+          text: {
+            es: 'Excelente servicio técnico. Optimizó nuestra web en WordPress mejorando notablemente los tiempos de carga y resolviendo detalles clave de SEO con total puntualidad.',
+            en: 'Outstanding technical service. He optimized our WordPress site, dramatically improving load speeds and resolving key technical SEO issues right on schedule.'
+          }
+        },
+        {
+          initials: 'DC',
+          author: { es: 'Cliente verificado en Google', en: 'Verified Google Client' },
+          role: { es: 'Diseño Web & Conversión (CRO)', en: 'Web Design & Conversion (CRO)' },
+          rating: 5,
+          text: {
+            es: 'Muy profesional y atento en cada etapa del proyecto. Logró un diseño moderno, rápido y enfocado en captar clientes reales desde el primer mes.',
+            en: 'Very professional and attentive throughout every stage. Delivered a modern, fast website focused on generating real client leads from month one.'
+          }
+        },
+        {
+          initials: 'IP',
+          author: { es: 'Cliente verificado en Google', en: 'Verified Google Client' },
+          role: { es: 'Desarrollo Elementor Pro & Soporte', en: 'Elementor Pro Build & Support' },
+          rating: 5,
+          text: {
+            es: 'Comunicación clara, entregas a tiempo y soporte impecable. Totalmente recomendado si buscas un desarrollador WordPress confiable para tu negocio o agencia.',
+            en: 'Clear communication, on-time deliveries, and reliable support. Highly recommended if you need a trustworthy WordPress developer for your business or agency.'
+          }
+        }
+      ];
+
+      const WHATSAPP_DIRECT_LINK = 'https://wa.me/message/LDGUUSUVY2WPF1';
+      const GOOGLE_PROFILE_URL = 'https://www.google.com/maps/place/Edwin+Devs+%7C+Soluciones+Webs/@10.1778486,-67.452817,17z/data=!4m8!3m7!1s0x8e8021dcdf5ac8bd:0x932e1cc91a15e611!8m2!3d10.1778434!4d-67.4479461!9m1!1b1!16s%2Fg%2F11nnnc901p';
+
+      /* ---------------------------------------------------------
+         1. DICCIONARIO BILINGÜE COMPLETO (ES / EN)
+         --------------------------------------------------------- */
+      const translations = {
+        es: {
+          'nav.services': 'Servicios',
+          'nav.wpo': 'WPO',
+          'nav.portfolio': 'Portafolio',
+          'nav.reviews': 'Reseñas',
+          'nav.agencies': 'Agencias',
+          'nav.contact': 'Contacto',
+          'nav.cta': 'Cotizar Proyecto',
+          'hero.badge': 'Disponible para proyectos y agencias • Remoto',
+          'hero.titleStart': 'Webs en WordPress diseñadas para',
+          'hero.titleHighlight': 'cargar rápido y convertir.',
+          'hero.subtitle': 'Soy Edwin Castellano (Edwin Devs | Soluciones Webs). Desarrollador Senior en WordPress y Elementor Pro, especialista en WPO, SEO Técnico y CRO, trabajando en remoto desde Venezuela para empresas y agencias en LATAM, España y EE. UU.',
+          'hero.btnPrimary': 'Hablemos por WhatsApp',
+          'hero.btnSecondary': 'Ver Portafolio',
+          'hero.googlePill': 'en Google • 8 reseñas verificadas',
+          'stats.exp': 'Años de experiencia',
+          'stats.projects': 'Proyectos entregados',
+          'stats.load': 'Carga WPO promedio',
+          'stats.rating': 'Calificación en Google',
+          'services.eyebrow': 'Especialidades',
+          'services.title': 'Ingeniería web enfocada en velocidad y resultados',
+          'services.subtitle': 'Diseño editorial limpio, código optimizado y estrategia de conversión para que tu sitio sea un activo comercial real.',
+          'services.s1.title': 'Desarrollo WordPress & Elementor Pro',
+          'services.s1.desc': 'Maquetación a medida con Contenedores Flexbox y CSS Grid sin sobrecargar el DOM. Sitios 100% responsive, modernos y autoadministrables para tu equipo.',
+          'services.s2.title': 'Optimización WPO (Core Web Vitals)',
+          'services.s2.desc': 'Auditoría y aceleración real en móvil y escritorio. Limpieza de scripts bloqueantes, imágenes en WebP y ajuste experto de WP Rocket / LiteSpeed para cargar en menos de 2 segundos.',
+          'services.s3.title': 'SEO Técnico & Migraciones',
+          'services.s3.desc': 'Migraciones limpias sin pérdida de tráfico (redirecciones 301), arquitectura semántica de encabezados, Search Console, indexación y mantenimiento técnico preventivo.',
+          'services.s4.title': 'Landing Pages & CRO para Ads',
+          'services.s4.desc': 'Páginas de aterrizaje diseñadas para rentabilizar campañas de Meta Ads y Google Ads. Jerarquía persuasiva AIDA, formularios sin fricción y tracking limpio para tu Píxel.',
+          'wpo.eyebrow': 'Rendimiento Real (WPO)',
+          'wpo.title': 'Elementor no es lento. Está mal estructurado.',
+          'wpo.subtitle': 'Alterna entre ambos estados para ver el impacto real en Core Web Vitals de una optimización técnica profesional.',
+          'wpo.btnBefore': 'Sin optimizar (38)',
+          'wpo.btnAfter': 'Optimizado por Edwin (98)',
+          'wpo.mDom': 'Nodos DOM',
+          'wpo.mLoad': 'Tiempo de carga',
+          'portfolio.eyebrow': 'Portafolio Real',
+          'portfolio.title': 'Proyectos en producción',
+          'portfolio.subtitle': 'Webs activas para clientes en Costa Rica, El Salvador, España y Latinoamérica construidas bajo criterios de velocidad, SEO y conversión.',
+          'portfolio.p1.desc': 'Ecosistema web de psicología y salud mental en Costa Rica. Mantenimiento continuo, arquitectura SEO técnico y optimización de velocidad WPO para los portales del grupo.',
+          'portfolio.p1.link1': 'Grupo Poïesis ↗',
+          'portfolio.p1.link2': 'Psicólogos CR ↗',
+          'portfolio.p2.desc': 'Sitio corporativo y portafolio de arquitectura. Estética minimalista con galerías fotográficas en WebP optimizadas para cargar sin retrasos en cualquier pantalla.',
+          'portfolio.p3.desc': 'Clínica odontológica en El Salvador. Diseño UX/UI confiable y claro orientado a la captación de pacientes, solicitud directa de citas y conversión (CRO).',
+          'portfolio.p4.desc': 'Marca personal y servicios profesionales en España. Maquetación limpia en WordPress + Elementor Pro orientada a posicionamiento orgánico y conversión de clientes.',
+          'portfolio.visit': 'Visitar sitio en vivo',
+          'reviews.eyebrow': 'Reseñas Verificadas',
+          'reviews.basedOn': 'Basado en 8 reseñas en Google',
+          'reviews.btnGoogle': 'Ver todas en Google ↗',
+          'reviews.verifiedTag': 'Reseña en Google',
+          'agency.badge': 'Partner Técnico B2B • White-Label',
+          'agency.title': '¿Diriges una agencia, diseñas o gestionas Meta / Google Ads?',
+          'agency.desc': 'Me integro como tu brazo técnico en WordPress, Elementor Pro, WPO y CRO bajo modalidad freelance o marca blanca. Entregas puntuales, comunicación directa y webs rápidas que potencian el ROI de tus campañas.',
+          'agency.tag1': '✓ Landing Pages para Ads',
+          'agency.tag2': '✓ Rescates y Velocidad WPO',
+          'agency.tag3': '✓ Confidencialidad White-Label',
+          'agency.cta': 'Cotizar Alianza B2B',
+          'contact.eyebrow': 'Contacto Directo',
+          'contact.title': 'Impulsemos tu próximo proyecto web',
+          'contact.subtitle': 'Cuéntame qué necesitas construir, rediseñar o acelerar. Trabajo en remoto desde Venezuela (GMT-4) con horario totalmente compatible con LATAM, EE. UU. y España.',
+          'contact.waSub': 'Respuesta rápida',
+          'form.heading': 'Envíame los detalles de tu proyecto',
+          'form.subheading': 'Genera tu mensaje listo para pegar en WhatsApp o cópialo al portapapeles con un clic.',
+          'form.nameLabel': 'Tu Nombre / Empresa',
+          'form.namePh': 'Ej. Carlos / Agencia Digital',
+          'form.projectLabel': 'Tipo de Proyecto',
+          'form.optWp': 'Desarrollo WordPress & Elementor Pro',
+          'form.optWpo': 'Optimización WPO (Core Web Vitals)',
+          'form.optSeo': 'SEO Técnico & Migraciones',
+          'form.optLanding': 'Landing Page & CRO para Ads',
+          'form.optAgency': 'Alianza B2B / Partner para Agencia',
+          'form.msgLabel': 'Cuéntame sobre tu proyecto',
+          'form.msgPh': 'Comparte la URL de tu web actual (si tienes), objetivos y plazo estimado...',
+          'form.submit': 'Abrir WhatsApp',
+          'form.copyBtn': 'Copiar resumen',
+          'form.errRequired': 'Por favor ingresa tu nombre y una breve descripción de tu proyecto.',
+          'form.waSuccess': 'Resumen copiado al portapapeles y WhatsApp abierto. ¡Solo pégalo y envíalo!',
+          'form.copySuccess': '¡Resumen copiado al portapapeles! Ya puedes pegarlo en WhatsApp o correo.',
+          'footer.copy': '© 2026 Edwin Devs | Soluciones Webs. Todos los derechos reservados.'
+        },
+        en: {
+          'nav.services': 'Services',
+          'nav.wpo': 'WPO',
+          'nav.portfolio': 'Portfolio',
+          'nav.reviews': 'Reviews',
+          'nav.agencies': 'Agencies',
+          'nav.contact': 'Contact',
+          'nav.cta': 'Start a Project',
+          'hero.badge': 'Available for projects & agencies • Remote',
+          'hero.titleStart': 'WordPress websites built to',
+          'hero.titleHighlight': 'load fast and convert.',
+          'hero.subtitle': "I'm Edwin Castellano (Edwin Devs | Soluciones Webs). Senior WordPress & Elementor Pro Developer specializing in WPO, Technical SEO, and CRO, working remotely from Venezuela for businesses and agencies across LATAM, Spain, and the US.",
+          'hero.btnPrimary': "Let's Chat on WhatsApp",
+          'hero.btnSecondary': 'View Portfolio',
+          'hero.googlePill': 'on Google • 8 verified reviews',
+          'stats.exp': 'Years of experience',
+          'stats.projects': 'Projects delivered',
+          'stats.load': 'Avg. WPO load time',
+          'stats.rating': 'Google Rating',
+          'services.eyebrow': 'Specialties',
+          'services.title': 'Web engineering focused on speed and revenue',
+          'services.subtitle': 'Clean editorial design, optimized architecture, and conversion strategy so your website works as a true business asset.',
+          'services.s1.title': 'WordPress & Elementor Pro Development',
+          'services.s1.desc': 'Custom Flexbox & CSS Grid builds without DOM bloat. 100% responsive, modern, and easy-to-manage websites tailored for your team.',
+          'services.s2.title': 'WPO Optimization (Core Web Vitals)',
+          'services.s2.desc': 'Real mobile and desktop speed engineering. Render-blocking script cleanup, WebP media, and expert WP Rocket / LiteSpeed tuning for sub-2s load times.',
+          'services.s3.title': 'Technical SEO & Migrations',
+          'services.s3.desc': 'Zero-loss migrations (301 redirects), semantic heading architecture, Google Search Console setup, indexing, and proactive technical maintenance.',
+          'services.s4.title': 'Landing Pages & CRO for Ads',
+          'services.s4.desc': 'High-converting landing pages built to maximize Meta Ads and Google Ads budgets. Persuasive AIDA layout, low-friction forms, and clean Pixel tracking.',
+          'wpo.eyebrow': 'Real Performance (WPO)',
+          'wpo.title': "Elementor isn't slow. It's poorly structured.",
+          'wpo.subtitle': 'Toggle both states to see the real Core Web Vitals impact of professional technical optimization.',
+          'wpo.btnBefore': 'Unoptimized (38)',
+          'wpo.btnAfter': 'Optimized by Edwin (98)',
+          'wpo.mDom': 'DOM Nodes',
+          'wpo.mLoad': 'Load Time',
+          'portfolio.eyebrow': 'Live Portfolio',
+          'portfolio.title': 'Featured production projects',
+          'portfolio.subtitle': 'Live websites for clients in Costa Rica, El Salvador, Spain, and Latin America built around speed, SEO, and conversions.',
+          'portfolio.p1.desc': 'Mental health web ecosystem in Costa Rica. Ongoing technical maintenance, technical SEO architecture, and WPO speed optimization across group websites.',
+          'portfolio.p1.link1': 'Grupo Poïesis ↗',
+          'portfolio.p1.link2': 'Psicólogos CR ↗',
+          'portfolio.p2.desc': 'Corporate website and architecture portfolio. Minimalist visual system with WebP-optimized galleries engineered for instant loading on every device.',
+          'portfolio.p3.desc': 'Dental clinic in El Salvador. Clean, trust-building UX/UI design engineered for patient acquisition, direct bookings, and conversion (CRO).',
+          'portfolio.p4.desc': 'Personal brand and professional services in Spain. Clean WordPress + Elementor Pro build structured for organic visibility and client conversion.',
+          'portfolio.visit': 'Visit live website',
+          'reviews.eyebrow': 'Verified Reviews',
+          'reviews.basedOn': 'Based on 8 Google reviews',
+          'reviews.btnGoogle': 'View all on Google ↗',
+          'reviews.verifiedTag': 'Google Review',
+          'agency.badge': 'B2B Technical Partner • White-Label',
+          'agency.title': 'Running an agency, designing, or managing Meta / Google Ads?',
+          'agency.desc': 'I plug into your team as a reliable freelance or white-label WordPress, Elementor Pro, WPO & CRO partner. On-time deliveries, clear communication, and fast sites that boost your ad ROI.',
+          'agency.tag1': '✓ Ad Landing Pages',
+          'agency.tag2': '✓ Site Rescues & WPO',
+          'agency.tag3': '✓ White-Label Confidentiality',
+          'agency.cta': 'Start a B2B Partnership',
+          'contact.eyebrow': 'Direct Contact',
+          'contact.title': "Let's build your next web project",
+          'contact.subtitle': 'Tell me what you need to build, redesign, or speed up. Working remotely from Venezuela (GMT-4) with full overlap for LATAM, US, and Spain business hours.',
+          'contact.waSub': 'Fast reply',
+          'form.heading': 'Send your project details',
+          'form.subheading': 'Generate your message ready to paste in WhatsApp or copy the summary in one click.',
+          'form.nameLabel': 'Your Name / Company',
+          'form.namePh': 'e.g. Carlos / Digital Agency',
+          'form.projectLabel': 'Project Type',
+          'form.optWp': 'WordPress & Elementor Pro Development',
+          'form.optWpo': 'WPO Optimization (Core Web Vitals)',
+          'form.optSeo': 'Technical SEO & Migrations',
+          'form.optLanding': 'Landing Page & CRO for Ads',
+          'form.optAgency': 'B2B Agency Partnership / White-Label',
+          'form.msgLabel': 'Tell me about your project',
+          'form.msgPh': 'Share your current website URL (if any), goals, and ideal timeline...',
+          'form.submit': 'Open WhatsApp',
+          'form.copyBtn': 'Copy summary',
+          'form.errRequired': 'Please enter your name and a brief description of your project.',
+          'form.waSuccess': 'Summary copied to clipboard and WhatsApp opened. Just paste and send!',
+          'form.copySuccess': 'Summary copied to clipboard! Ready to paste in WhatsApp or email.',
+          'footer.copy': '© 2026 Edwin Devs | Soluciones Webs. All rights reserved.'
+        }
+      };
+
+      /* Datos del Comparador WPO (alerta en Antes, --color-2 / --color-3 en Optimizado) */
+      const wpoData = {
+        before: {
+          score: 38,
+          lcp: '5.8s',
+          cls: '0.28',
+          dom: '2,890',
+          load: '6.6s',
+          stroke: '#FB7185',
+          status: {
+            es: 'Core Web Vitals: Reprobado — Pérdida de clics y leads',
+            en: 'Core Web Vitals: Failed — Losing ad clicks & leads'
+          },
+          items: {
+            es: [
+              'DOM sobrecargado por secciones y columnas anidadas innecesariamente',
+              'Imágenes pesadas sin WebP retrasando el Largest Contentful Paint (LCP)',
+              'Múltiples plugins de addons cargando scripts bloqueantes en móvil',
+              'Caché mal configurado rompiendo formularios y eventos del Píxel'
+            ],
+            en: [
+              'Bloated DOM from unnecessarily nested sections and columns',
+              'Heavy unoptimized images delaying Largest Contentful Paint (LCP)',
+              'Multiple addon plugins loading render-blocking scripts on mobile',
+              'Misconfigured caching breaking forms and Pixel tracking events'
+            ]
+          }
+        },
+        after: {
+          score: 98,
+          lcp: '1.1s',
+          cls: '0.01',
+          dom: '460',
+          load: '1.4s',
+          stroke: '#A7E0DB',
+          status: {
+            es: 'Core Web Vitals: Aprobado — Velocidad óptima para Ads y SEO',
+            en: 'Core Web Vitals: Passed — Optimal speed for Ads & SEO'
+          },
+          items: {
+            es: [
+              'Maquetación limpia con Contenedores Flexbox / CSS Grid',
+              'Imágenes optimizadas en WebP con dimensiones explícitas (CLS 0.01)',
+              'Solo plugins esenciales y ejecución diferida de JavaScript',
+              'Caché avanzado (WP Rocket / LiteSpeed) y carga total menor a 2s'
+            ],
+            en: [
+              'Clean Flexbox & CSS Grid container layout architecture',
+              'WebP images with explicit dimensions preventing layout shift (CLS 0.01)',
+              'Essential plugins only with deferred non-critical JavaScript',
+              'Advanced caching (WP Rocket / LiteSpeed) loading under 2 seconds'
+            ]
+          }
+        }
+      };
+
+      let currentLang = 'es';
+      let currentWpoState = 'after';
+
+      /* ---------------------------------------------------------
+         2. RENDERIZADO DE TARJETAS DE RESEÑAS DE GOOGLE
+         --------------------------------------------------------- */
+      const reviewsGrid = document.getElementById('google-reviews-grid');
+
+      function renderGoogleReviews() {
+        const starSvg = '<svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>';
+        const googleMiniSvg = '<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"/><path fill="#FBBC05" d="M5.27 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.98-3.09z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/></svg>';
+
+        reviewsGrid.innerHTML = GOOGLE_REVIEWS.map(review => `
+          <article class="studio-card rounded-3xl p-7 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <div class="flex items-center gap-0.5 text-amber-500" aria-label="${review.rating} estrellas">
+                  ${starSvg.repeat(review.rating)}
+                </div>
+                <a
+                  href="${GOOGLE_PROFILE_URL}"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-brand-4 hover:text-brand-5 transition-colors"
+                >
+                  ${googleMiniSvg}
+                  <span>${translations[currentLang]['reviews.verifiedTag']}</span>
+                </a>
+              </div>
+              <p class="text-sm sm:text-[15px] text-brand-5/85 leading-relaxed mb-6">
+                "${review.text[currentLang]}"
+              </p>
+            </div>
+            <div class="flex items-center gap-3 pt-4 border-t border-brand-2/60">
+              <div class="w-10 h-10 rounded-full bg-brand-1 border border-brand-2 flex items-center justify-center font-display text-xs font-bold text-brand-5 shrink-0">
+                ${review.initials}
+              </div>
+              <div class="min-w-0">
+                <div class="text-sm font-bold text-brand-5 truncate">${review.author[currentLang]}</div>
+                <div class="text-xs text-brand-4 truncate">${review.role[currentLang]}</div>
+              </div>
+            </div>
+          </article>
+        `).join('');
+      }
+
+      /* ---------------------------------------------------------
+         3. LÓGICA DEL COMPARADOR WPO ANIMADO
+         --------------------------------------------------------- */
+      const gaugeCircle = document.getElementById('gauge-circle');
+      const gaugeScoreEl = document.getElementById('gauge-score');
+      const wpoPanel = document.getElementById('wpo-panel');
+      const wpoStatusBadge = document.getElementById('wpo-status-badge');
+      const wpoStatusText = document.getElementById('wpo-status-text');
+      const metricLcp = document.getElementById('metric-lcp');
+      const metricCls = document.getElementById('metric-cls');
+      const metricDom = document.getElementById('metric-dom');
+      const metricLoad = document.getElementById('metric-load');
+      const wpoChecklist = document.getElementById('wpo-checklist');
+      const btnBefore = document.getElementById('wpo-btn-before');
+      const btnAfter = document.getElementById('wpo-btn-after');
+
+      const CIRCLE_CIRCUMFERENCE = 2 * Math.PI * 76;
+      let scoreAnimFrame = null;
+
+      function animateScoreNumber(fromVal, toVal, duration = 620) {
+        if (scoreAnimFrame) cancelAnimationFrame(scoreAnimFrame);
+        const startTime = performance.now();
+
+        function step(now) {
+          const progress = Math.min((now - startTime) / duration, 1);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          gaugeScoreEl.textContent = Math.round(fromVal + (toVal - fromVal) * eased);
+          if (progress < 1) {
+            scoreAnimFrame = requestAnimationFrame(step);
+          }
+        }
+        scoreAnimFrame = requestAnimationFrame(step);
+      }
+
+      function renderWpoState(state, animate = true) {
+        currentWpoState = state;
+        const data = wpoData[state];
+        const isOptimized = state === 'after';
+
+        if (isOptimized) {
+          btnAfter.className = 'px-5 sm:px-7 py-2.5 rounded-full text-xs sm:text-sm font-bold transition-all duration-300 bg-brand-2 text-brand-5 shadow-md cursor-pointer';
+          btnAfter.setAttribute('aria-selected', 'true');
+          btnBefore.className = 'px-5 sm:px-7 py-2.5 rounded-full text-xs sm:text-sm font-bold transition-all duration-300 text-brand-1/75 hover:text-white cursor-pointer';
+          btnBefore.setAttribute('aria-selected', 'false');
+        } else {
+          btnBefore.className = 'px-5 sm:px-7 py-2.5 rounded-full text-xs sm:text-sm font-bold transition-all duration-300 bg-rose-500 text-white shadow-md cursor-pointer';
+          btnBefore.setAttribute('aria-selected', 'true');
+          btnAfter.className = 'px-5 sm:px-7 py-2.5 rounded-full text-xs sm:text-sm font-bold transition-all duration-300 text-brand-1/75 hover:text-white cursor-pointer';
+          btnAfter.setAttribute('aria-selected', 'false');
+        }
+
+        wpoPanel.classList.toggle('border-brand-2/30', isOptimized);
+        wpoPanel.classList.toggle('border-rose-400/40', !isOptimized);
+
+        // Arco SVG
+        const offset = CIRCLE_CIRCUMFERENCE * (1 - data.score / 100);
+        gaugeCircle.style.stroke = data.stroke;
+        gaugeCircle.style.strokeDashoffset = offset.toFixed(2);
+
+        const prevScore = parseInt(gaugeScoreEl.textContent, 10) || data.score;
+        if (animate) {
+          animateScoreNumber(prevScore, data.score);
+        } else {
+          gaugeScoreEl.textContent = data.score;
+        }
+
+        const accentText = isOptimized ? 'text-brand-2' : 'text-rose-400';
+        gaugeScoreEl.className = `font-display text-6xl sm:text-7xl font-bold transition-colors duration-500 ${accentText}`;
+        [metricLcp, metricCls, metricDom, metricLoad].forEach(el => {
+          el.className = `font-display text-xl sm:text-2xl font-bold transition-colors ${accentText}`;
+        });
+
+        metricLcp.textContent = data.lcp;
+        metricCls.textContent = data.cls;
+        metricDom.textContent = data.dom;
+        metricLoad.textContent = data.load;
+
+        wpoStatusBadge.className = isOptimized
+          ? 'mt-5 inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brand-2/15 border border-brand-2/35 text-brand-2 text-xs font-semibold'
+          : 'mt-5 inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-rose-500/15 border border-rose-400/40 text-rose-300 text-xs font-semibold';
+        wpoStatusBadge.querySelector('span:first-child').className = isOptimized
+          ? 'w-2 h-2 rounded-full bg-brand-2'
+          : 'w-2 h-2 rounded-full bg-rose-400';
+        wpoStatusText.textContent = data.status[currentLang];
+
+        const iconSvg = isOptimized
+          ? '<svg class="w-4 h-4 text-brand-2 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>'
+          : '<svg class="w-4 h-4 text-rose-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>';
+
+        wpoChecklist.innerHTML = data.items[currentLang].map(item => `
+          <li class="flex items-start gap-3 p-3.5 rounded-xl bg-brand-5/55 border border-brand-2/15 text-sm text-brand-1/90">
+            ${iconSvg}
+            <span>${item}</span>
+          </li>
+        `).join('');
+      }
+
+      btnBefore.addEventListener('click', () => renderWpoState('before', true));
+      btnAfter.addEventListener('click', () => renderWpoState('after', true));
+
+      /* ---------------------------------------------------------
+         4. SELECTOR DE IDIOMA EN TIEMPO REAL (ES / EN)
+         --------------------------------------------------------- */
+      function applyLanguage(lang) {
+        currentLang = lang;
+        document.documentElement.lang = lang;
+        const dict = translations[lang];
+
+        document.querySelectorAll('[data-i18n]').forEach(el => {
+          const key = el.getAttribute('data-i18n');
+          if (dict[key]) el.textContent = dict[key];
+        });
+
+        document.getElementById('input-name').placeholder = dict['form.namePh'];
+        document.getElementById('input-message').placeholder = dict['form.msgPh'];
+
+        const isEs = lang === 'es';
+        ['desk', 'mob'].forEach(suffix => {
+          document.getElementById(`lang-es-${suffix}`).className = isEs ? 'text-brand-4' : 'text-brand-5/45';
+          document.getElementById(`lang-en-${suffix}`).className = isEs ? 'text-brand-5/45' : 'text-brand-4';
+        });
+
+        renderWpoState(currentWpoState, false);
+        renderGoogleReviews();
+      }
+
+      function toggleLanguage() {
+        applyLanguage(currentLang === 'es' ? 'en' : 'es');
+      }
+
+      document.getElementById('lang-toggle-desktop').addEventListener('click', toggleLanguage);
+      document.getElementById('lang-toggle-mobile').addEventListener('click', toggleLanguage);
+
+      /* ---------------------------------------------------------
+         5. MENÚ HAMBURGUESA MÓVIL
+         --------------------------------------------------------- */
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const iconOpen = document.getElementById('menu-icon-open');
+      const iconClose = document.getElementById('menu-icon-close');
+
+      function setMobileMenu(open) {
+        mobileMenu.classList.toggle('hidden', !open);
+        iconOpen.classList.toggle('hidden', open);
+        iconClose.classList.toggle('hidden', !open);
+        mobileMenuBtn.setAttribute('aria-expanded', String(open));
+      }
+
+      mobileMenuBtn.addEventListener('click', () => {
+        setMobileMenu(mobileMenu.classList.contains('hidden'));
+      });
+
+      document.querySelectorAll('.mobile-nav-link').forEach(link => {
+        link.addEventListener('click', () => setMobileMenu(false));
+      });
+
+      /* ---------------------------------------------------------
+         6. FORMULARIO: COPIAR RESUMEN + ABRIR WHATSAPP (100% ESTÁTICO)
+         --------------------------------------------------------- */
+      const contactForm = document.getElementById('contact-form');
+      const copySummaryBtn = document.getElementById('copy-summary-btn');
+      const formError = document.getElementById('form-error');
+      const formFeedback = document.getElementById('form-feedback');
+
+      function buildSummaryText() {
+        const nameVal = document.getElementById('input-name').value.trim();
+        const projectSelect = document.getElementById('input-project');
+        const projectText = projectSelect.options[projectSelect.selectedIndex].text;
+        const msgVal = document.getElementById('input-message').value.trim();
+
+        if (!nameVal || msgVal.length < 4) {
+          formFeedback.classList.add('hidden');
+          formError.textContent = translations[currentLang]['form.errRequired'];
+          formError.classList.remove('hidden');
+          return null;
+        }
+
+        formError.classList.add('hidden');
+
+        const intro = currentLang === 'es'
+          ? '¡Hola Edwin! Te escribo desde tu portafolio web.'
+          : "Hi Edwin! I'm reaching out from your web portfolio.";
+        const labels = currentLang === 'es'
+          ? { name: 'Nombre/Empresa', project: 'Proyecto', details: 'Detalles' }
+          : { name: 'Name/Company', project: 'Project', details: 'Details' };
+
+        return `${intro}\n\n• ${labels.name}: ${nameVal}\n• ${labels.project}: ${projectText}\n• ${labels.details}: ${msgVal}`;
+      }
+
+      function copyToClipboard(text) {
+        try {
+          const tempArea = document.createElement('textarea');
+          tempArea.value = text;
+          tempArea.setAttribute('readonly', '');
+          tempArea.style.position = 'fixed';
+          tempArea.style.opacity = '0';
+          document.body.appendChild(tempArea);
+          tempArea.select();
+          document.execCommand('copy');
+          document.body.removeChild(tempArea);
+          return true;
+        } catch (err) {
+          console.error('No se pudo copiar al portapapeles:', err);
+          return false;
+        }
+      }
+
+      contactForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        const summary = buildSummaryText();
+        if (!summary) return;
+
+        copyToClipboard(summary);
+
+        try {
+          window.open(WHATSAPP_DIRECT_LINK, '_blank', 'noopener,noreferrer');
+          formFeedback.textContent = translations[currentLang]['form.waSuccess'];
+          formFeedback.classList.remove('hidden');
+        } catch (err) {
+          console.error('Error al abrir WhatsApp:', err);
+        }
+      });
+
+      copySummaryBtn.addEventListener('click', function () {
+        const summary = buildSummaryText();
+        if (!summary) return;
+
+        if (copyToClipboard(summary)) {
+          formFeedback.textContent = translations[currentLang]['form.copySuccess'];
+          formFeedback.classList.remove('hidden');
+        }
+      });
+
+      /* ---------------------------------------------------------
+         7. ANIMACIONES SUAVES AL HACER SCROLL
+         --------------------------------------------------------- */
+      const revealEls = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver((entries, obs) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              obs.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.1, rootMargin: '0px 0px -36px 0px' });
+
+        revealEls.forEach(el => observer.observe(el));
+      } else {
+        revealEls.forEach(el => el.classList.add('visible'));
+      }
+
+      /* ---------------------------------------------------------
+         8. INICIALIZACIÓN
+         --------------------------------------------------------- */
+      renderWpoState('after', false);
+      renderGoogleReviews();
+    })();
+  </script>
+</body>
+</html>
